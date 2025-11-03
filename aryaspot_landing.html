@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AryaSpot — Landing Page Iklan</title>
+  <meta name="description" content="AryaSpot — landing page iklan minimalis, cepat, dan siap untuk Google Ads." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--bg:#ffffff;--muted:#6b7280;--accent:#0f172a;--card:#f8fafc}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:var(--accent);-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#111827,#374151);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-size: clamp(28px,4.5vw,40px);margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .cta{display:flex;gap:12px}
+    .btn{background:#111827;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block}
+    .btn.ghost{background:transparent;border:1px solid #e6eef8;color:var(--accent)}
+
+    /* Card (ad preview) */
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    .ad-placeholder{height:250px;border-radius:8px;background:linear-gradient(180deg,#eef2ff,#fff);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+    /* Sections */
+    section{padding:34px 0}
+    h2{margin:0 0 18px}
+
+    /* Gallery */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .thumb{border-radius:10px;overflow:hidden;background:#fff;height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+    /* Blog list */
+    .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .post{background:#fff;padding:12px;border-radius:10px}
+    .post h3{margin:0 0 8px;font-size:16px}
+    .post p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Form */
+    form{display:grid;gap:12px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf3;font-size:14px}
+    textarea{min-height:110px;resize:vertical}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{padding:22px 0;border-top:1px solid #eef2f5;color:var(--muted);display:flex;flex-direction:column;gap:12px}
+    .foot-grid{display:flex;gap:12px;align-items:center}
+
+    /* Popup */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);visibility:hidden;opacity:0;transition:opacity .2s ease,visibility .2s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal .panel{background:white;padding:20px;border-radius:12px;max-width:520px;width:92%}
+
+    /* Responsive */
+    @media(max-width:880px){.hero{grid-template-columns:1fr}.ad-placeholder{height:220px}}
+    @media(max-width:420px){.container{padding:18px}.logo{width:40px;height:40px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AS</div>
+        <div>
+          <div style="font-weight:700">AryaSpot</div>
+          <div class="muted" style="font-size:12px">Landing page iklan minimalis</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#produk">Iklan</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#blog">Blog</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Bawa bisnismu tampil menonjol — cepat, elegan, siap iklan</h1>
+          <p>Template landing page ringan, putih minimalis, dioptimalkan untuk performa dan konversi. Cocok untuk kampanye Google Ads.</p>
+          <div class="cta">
+            <a class="btn" id="cta-primary">Pasang Iklan Sekarang</a>
+            <a class="btn ghost" id="cta-learn">Pelajari Lebih Lanjut</a>
+          </div>
+          <div style="margin-top:18px;color:var(--muted);font-size:13px">Tip: ganti teks dan gambar di folder <code>assets/</code> untuk personalisasi cepat.</div>
+        </div>
+
+        <div class="card">
+          <div style="width:100%">
+            <!-- AdSense placeholder: paste Google AdSense code di area ini -->
+            <div class="ad-placeholder">[Tempat Iklan — Masukkan kode Google AdSense]</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="produk">
+        <h2>Promo & Paket Iklan</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Paket Starter</h3>
+            <p class="muted">Cocok untuk uji pasar — tayang cepat, biaya rendah.</p>
+            <div style="margin-top:10px;font-weight:700">Hubungi untuk harga</div>
+          </div>
+          <div class="card">
+            <h3>Paket Profesional</h3>
+            <p class="muted">Target lebih tepat, optimasi konversi.</p>
+            <div style="margin-top:10px;font-weight:700">Hubungi untuk harga</div>
+          </div>
+          <div class="card">
+            <h3>Paket Custom</h3>
+            <p class="muted">Solusi lengkap sesuai tujuan kampanye.</p>
+            <div style="margin-top:10px;font-weight:700">Hubungi untuk harga</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="galeri">
+        <h2>Galeri Iklan</h2>
+        <div class="grid">
+          <div class="thumb">Contoh Iklan 1</div>
+          <div class="thumb">Contoh Iklan 2</div>
+          <div class="thumb">Contoh Iklan 3</div>
+          <div class="thumb">Contoh Iklan 4</div>
+        </div>
+      </section>
+
+      <section id="blog">
+        <h2>Artikel & Tips Singkat</h2>
+        <div class="posts">
+          <article class="post">
+            <h3>3 Cara Bikin Iklan yang Klik</h3>
+            <p class="muted">Ringkas tentang headline, visual, dan CTA yang efektif untuk iklan berbayar.</p>
+          </article>
+          <article class="post">
+            <h3>Optimasi Landing Page</h3>
+            <p class="muted">Panduan ringkas meningkatkan kecepatan dan konversi.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="kontak">
+        <h2>Kontak</h2>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+          <div>
+            <form id="contactForm" method="POST" action="https://formsubmit.co/YOUR_EMAIL_HERE">
+              <!-- Ganti YOUR_EMAIL_HERE dengan alamat email tujuan untuk FormSubmit (gratis) -->
+              <input type="hidden" name="_subject" value="Pesan dari AryaSpot" />
+              <input type="text" name="name" placeholder="Nama" required />
+              <input type="email" name="email" placeholder="Email" required />
+              <input type="text" name="subject" placeholder="Subjek" />
+              <textarea name="message" placeholder="Pesan" required></textarea>
+              <button class="btn" type="submit">Kirim Pesan</button>
+            </form>
+            <div class="muted" style="margin-top:8px">Atau email langsung ke <a href="mailto:info@aryaspot.com">info@aryaspot.com</a></div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>Info Kontak</h3>
+              <p class="muted">Telepon: <strong>—</strong><br>Alamat: <strong>—</strong></p>
+              <div style="margin-top:8px"><strong>Jam Operasional</strong><div class="muted">Senin–Jumat, 09:00–17:00</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700">AryaSpot</div>
+          <div class="muted">Landing page iklan — ringan & elegan</div>
+        </div>
+        <div class="muted">© <span id="year"></span> AryaSpot. Semua hak dilindungi.</div>
+      </div>
+      <div class="muted">Dibuat untuk kampanye Google Ads — jangan lupa memasukkan akun AdSense Anda pada tempat iklan.</div>
+    </footer>
+  </div>
+
+  <!-- Popup promo sederhana -->
+  <div class="modal" id="promoModal" aria-hidden="true">
+    <div class="panel">
+      <h3>Promo Pasang Iklan!</h3>
+      <p class="muted">Diskon 20% untuk pemasangan bulan ini. Klik tombol untuk hubungi kami sekarang.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+        <button class="btn" id="modalContact">Hubungi</button>
+        <button class="btn ghost" id="modalClose">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tahun dinamis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Popup logic: tampilkan setelah 4s, dengan cookie sederhana via localStorage
+    (function(){
+      var shown = localStorage.getItem('aryaspot_modal_shown');
+      if(!shown){
+        setTimeout(function(){document.getElementById('promoModal').classList.add('open');},4000);
+      }
+      document.getElementById('modalClose').addEventListener('click',function(){
+        document.getElementById('promoModal').classList.remove('open');
+        localStorage.setItem('aryaspot_modal_shown','1');
+      });
+      document.getElementById('modalContact').addEventListener('click',function(){
+        document.getElementById('promoModal').classList.remove('open');
+        localStorage.setItem('aryaspot_modal_shown','1');
+        // fokus ke form
+        document.getElementById('contactForm').scrollIntoView({behavior:'smooth'});
+        document.querySelector('#contactForm input[name="name"]').focus();
+      });
+    })();
+
+    // CTA behavior
+    document.getElementById('cta-primary').addEventListener('click',function(){
+      document.getElementById('contactForm').scrollIntoView({behavior:'smooth'});
+      document.querySelector('#contactForm input[name="name"]').focus();
+    });
+    document.getElementById('cta-learn').addEventListener('click',function(){
+      window.location.hash = '#produk';
+    });
+
+    // Lightweight lazy-loading for gallery thumbs
+    if('loading' in HTMLImageElement.prototype === false){
+      // fallback if needed (we're using plain divs for thumbs here)
+    }
+  </script>
+</body>
+</html>
